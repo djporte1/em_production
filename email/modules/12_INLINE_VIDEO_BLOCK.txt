@@ -1,0 +1,35 @@
+<!--
+MODULE: INLINE VIDEO BLOCK
+PURPOSE: Responsive video thumbnail image with CTA button, designed to sit inside a body copy module
+USAGE: Place inside a body copy cell (between <p> tags) when wireframe calls for an inline video screenshot with a "Watch Video" button
+PLACEHOLDERS:
+  - {{VIDEO_URL}} - Destination URL when video image or button is clicked
+  - {{VIDEO_IMAGE}} - Full image filename (e.g., 26KHC001_HC26_VIDEO_450px.jpg)
+  - {{VIDEO_ALT}} - Alt text for the video thumbnail
+  - {{CTA_TEXT}} - Button text (e.g., "Watch Video")
+NOTES:
+  - The image wrapper uses role="presentation" and width="100%" on the table
+  - Image uses width="450" HTML attribute for desktop sizing, with max-width:100% and width:100%
+    inline styles for responsive scaling on mobile
+  - height:auto ensures aspect ratio is maintained on resize
+  - The CTA button uses the inline <a> pattern with mso-padding-alt:0 and mso-text-raise:15pt
+    for Outlook compatibility — this avoids the full MSO/non-MSO table pair
+  - This pattern renders correctly on iPhone 14 Pro and other modern mobile clients
+    where the older table-based MSO conditional pattern can cause stretching issues
+  - Gold button (#EFAB00) with Kent Blue text (#003976) is the default
+  - Place a spacer or divider after this block as needed
+-->
+
+<!-- BEGIN RESPONSIVE IMAGE WRAPPER -->
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%">
+  <tbody>
+    <tr>
+      <td align="center" style="padding: 0; margin: 0;"><a href="{{VIDEO_URL}}"><img alt="{{VIDEO_ALT}}" border="0" src="https://connect.kent.edu/www/images/{{VIDEO_IMAGE}}" style="display: block; max-width: 100%; width: 100%; height: auto; border: 0; outline: none; text-decoration: none;" width="450" /></a></td>
+    </tr>
+  </tbody>
+</table>
+<!-- END RESPONSIVE IMAGE WRAPPER -->
+
+<p align="center">
+  <a href="{{VIDEO_URL}}" rel="noopener" style="background-color: #EFAB00; font-size: 18px; font-family: 'Open+Sans', Arial, sans-serif; font-weight: bold; text-decoration: none; padding: 10px 25px; color: #003976; border-radius: 0px; display: inline-block; mso-padding-alt: 0;" target="_blank"><span style="mso-text-raise: 15pt;">{{CTA_TEXT}}</span></a>
+</p>

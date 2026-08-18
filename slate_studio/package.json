@@ -1,0 +1,17 @@
+{
+  "name": "ksu-slate-studio-sandbox",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only Slate portal learning and prototyping environment with one sanitized KSU Giving Portal reference instance.",
+  "bin": {
+    "slate": "engine/cli.mjs"
+  },
+  "scripts": {
+    "studio": "node engine/cli.mjs studio",
+    "check": "node engine/cli.mjs check"
+  },
+  "dependencies": {
+    "liquidjs": "^10.27.0"
+  }
+}

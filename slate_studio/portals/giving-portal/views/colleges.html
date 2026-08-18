@@ -1,0 +1,148 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <title>Colleges and Programs</title>
+  </head>
+  <body>
+    <style type="text/css">.college-section {
+        max-width: 790px;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: 'Inter', sans-serif;
+      }
+      .college-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+      .college-tile {
+        text-align: center;
+      }
+      .college-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+      .college-link:focus-visible {
+        outline: 3px solid #EFAB00;
+        outline-offset: 4px;
+        border-radius: 12px;
+      }
+      .college-image {
+        background-size: cover;
+        background-position: center;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 12px;
+        transition: transform 0.3s ease-in-out;
+        transform: scale(1);
+        transform-origin: center top;
+      }
+      .college-link:hover .college-image,
+      .college-link:focus-visible .college-image {
+        transform: scale(1.05);
+      }
+      .college-label {
+        margin-top: 20px;
+        font-weight: 800;
+        font-size: 14px;
+        text-transform: uppercase;
+        color: #072f5d;
+      }
+      /* Tablet view - 2 columns */
+      @media screen and (max-width: 900px) {
+        .college-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+      }
+
+      /* Mobile view - 1 column, matching navigation breakpoint */
+      @media screen and (max-width: 768px) {
+        .college-section {
+          padding: 20px;
+        }
+
+        .college-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .college-tile {
+          width: 100%;
+          margin: 0 auto;
+        }
+
+        .college-image {
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          background-size: cover;
+          background-position: center;
+        }
+
+        .college-label {
+          font-size: 16px;
+          margin-top: 15px;
+          line-height: 1.3;
+        }
+      }
+
+      /* Small mobile adjustments */
+      @media screen and (max-width: 480px) {
+        .college-section {
+          padding: 15px;
+        }
+
+        .college-label {
+          font-size: 14px;
+          margin-top: 12px;
+        }
+
+        .college-image {
+          border-radius: 8px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .college-image { transition: none; }
+        .college-link:hover .college-image,
+        .college-link:focus-visible .college-image { transform: none; }
+      }
+    </style>
+    <div class="h2-portal-wrapper">
+      <h2 class="section-header">
+        Colleges and Programs
+      </h2>
+    </div>
+
+    <nav aria-label="Colleges and Programs" class="college-section">
+    <ul class="college-grid" style="list-style: none; padding: 0; margin: 0;">
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-ACCBE"><div class="college-image" role="img" aria-label="Ambassador Crawford College of Business and Entrepreneurship" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_ACCBE.jpg');"></div><div class="college-label">Ambassador Crawford College of Business and Entrepreneurship</div></a></li>
+      <!-- Brain Health Research Institute (BHRI) — commented out in source, preserved here for parity --><!-- Center for Adult and Veteran Services (CAVS) — commented out in source, preserved here for parity -->
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-CAE"><div class="college-image" role="img" aria-label="College of Aeronautics and Engineering" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_CAE.jpg');"></div><div class="college-label">College of Aeronautics and Engineering</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-CAED"><div class="college-image" role="img" aria-label="College of Architecture and Environmental Design" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_CAED.jpg');"></div><div class="college-label">College of Architecture and Environmental Design</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-CAS"><div class="college-image" role="img" aria-label="College of Arts and Sciences" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_CAS.jpg');"></div><div class="college-label">College of Arts and Sciences</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-CCI"><div class="college-image" role="img" aria-label="College of Communication and Information" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_CCI_new.jpg');"></div><div class="college-label">College of Communication and Information</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-EHHS"><div class="college-image" role="img" aria-label="College of Education, Health and Human Services" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_EHHS.jpg');"></div><div class="college-label">College of Education, Health and Human Services</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-CON"><div class="college-image" role="img" aria-label="College of Nursing" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_CON.jpg');"></div><div class="college-label">College of Nursing</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-CPM"><div class="college-image" role="img" aria-label="College of Podiatric Medicine" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_CPM.jpg');"></div><div class="college-label">College of Podiatric Medicine</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-CPH"><div class="college-image" role="img" aria-label="College of Public Health" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_CPH.jpg');"></div><div class="college-label">College of Public Health</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-COA"><div class="college-image" role="img" aria-label="College of the Arts" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_COA.jpg');"></div><div class="college-label">College of the Arts</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-DI"><div class="college-image" role="img" aria-label="Design Innovation" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_DI.jpg');"></div><div class="college-label">Design Innovation</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-RED"><div class="college-image" role="img" aria-label="Division of Research and Economic Development" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_RED.jpg');"></div><div class="college-label">Division of Research and Economic Development</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-DSL"><div class="college-image" role="img" aria-label="Division of Student Life" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_DSL.jpg');"></div><div class="college-label">Division of Student Life</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-GRAD"><div class="college-image" role="img" aria-label="Graduate College" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_GRAD.jpg');"></div><div class="college-label">Graduate College</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-HON"><div class="college-image" role="img" aria-label="Honors College" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_HON.jpg');"></div><div class="college-label">Honors College</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/athletics-giving?tab=sports" rel="noopener noreferrer" target="_blank"><div class="college-image" role="img" aria-label="Intercollegiate Athletics" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_DIA.jpg');"></div><div class="college-label">Intercollegiate Athletics</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-ASHTABULA"><div class="college-image" role="img" aria-label="Kent State Ashtabula" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_ASHTABULA.jpg');"></div><div class="college-label">Kent State Ashtabula</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-ELIVER"><div class="college-image" role="img" aria-label="Kent State Columbiana County Campuses" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_ELIVER.jpg');"></div><div class="college-label">Kent State Columbiana County Campuses</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-GEAUGA"><div class="college-image" role="img" aria-label="Kent State Geauga" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_GEAUGA.jpg');"></div><div class="college-label">Kent State Geauga</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-STARK"><div class="college-image" role="img" aria-label="Kent State Stark" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_STARK.jpg');"></div><div class="college-label">Kent State Stark</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-TRUMBULL"><div class="college-image" role="img" aria-label="Kent State Trumbull" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_TRUMBULL.jpg');"></div><div class="college-label">Kent State Trumbull</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-TUSC"><div class="college-image" role="img" aria-label="Kent State Tuscarawas" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_TUSC_NEW.jpg');"></div><div class="college-label">Kent State Tuscarawas</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-OGE"><div class="college-image" role="img" aria-label="Office of Global Education" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_OGE.jpg');"></div><div class="college-label">Office of Global Education</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-MAY4"><div class="college-image" role="img" aria-label="May 4" style="background-image: url('https://connect.kent.edu/www/images/PROGRAM_May4.jpg');"></div><div class="college-label">MAY 4</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-UNC"><div class="college-image" role="img" aria-label="University College" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_UNC.jpg');"></div><div class="college-label">University College</div></a></li>
+      <li class="college-tile"><a class="college-link" href="https://connect.kent.edu/portal/give-to?tab=COLLEGE-UNL"><div class="college-image" role="img" aria-label="University Libraries" style="background-image: url('https://connect.kent.edu/www/images/COLLEGE_UNL.jpg');"></div><div class="college-label">University Libraries</div></a></li>
+    </ul>
+    </nav>
+  </body>
+</html>

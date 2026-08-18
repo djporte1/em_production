@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KSU Slate Studio — Local Sandbox</title>
+
+<!-- CodeMirror 5 from CDN: single-file, no build, easy mode switching. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+
+<style>
+  /* === SLATE STUDIO — shell === */
+  :root {
+    --navy: #003976; --gold: #EFAB00; --bg: #1b1d23; --panel: #23262e;
+    --panel-2: #2b2f39; --line: #3a3f4b; --text: #e7e9ee; --dim: #9aa3b2;
+    --ok: #5ad19a; --warn: #f0b541; --err: #f87171;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font: 13px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); display: flex; flex-direction: column;
+  }
+
+  /* === topbar === */
+  .topbar {
+    display: flex; align-items: center; gap: 14px; padding: 8px 14px;
+    background: var(--navy); border-bottom: 2px solid var(--gold); flex: 0 0 auto;
+  }
+  .topbar .brand { font-weight: 700; letter-spacing: .5px; }
+  .topbar .brand b { color: var(--gold); }
+  .topbar label { color: #cdd6e5; font-size: 12px; }
+  .topbar select {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    border-radius: 5px; padding: 4px 8px; font: inherit;
+  }
+  .topbar .spacer { flex: 1; }
+  .topbar .hint { color: #aab6c8; font-size: 11px; }
+
+  /* === split === */
+  .split { flex: 1; display: flex; min-height: 0; }
+  .left { width: 46%; min-width: 360px; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+  .right { flex: 1; display: flex; flex-direction: column; background: #0d0f13; }
+
+  /* === left: tree + editor === */
+  .tree { flex: 0 0 auto; max-height: 34%; overflow: auto; padding: 8px 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .tree .portal-head { font-weight: 700; color: var(--gold); padding: 6px 14px 8px; font-size: 12px; letter-spacing: .3px; border-bottom: 1px solid var(--line); margin-bottom: 4px; position: sticky; top: 0; background: var(--panel); }
+  .tree .group { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--dim); padding: 7px 14px 3px; }
+  .tree .file {
+    padding: 4px 14px 4px 26px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    border-left: 2px solid transparent;
+  }
+  .tree .file:hover { background: var(--panel-2); }
+  .tree .file.active { background: var(--panel-2); border-left-color: var(--gold); color: var(--gold); }
+
+  .editor-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .editor-bar {
+    display: flex; align-items: center; gap: 10px; padding: 6px 12px;
+    background: var(--panel); border-bottom: 1px solid var(--line); flex: 0 0 auto;
+  }
+  .editor-bar .fname { font-family: ui-monospace, monospace; color: var(--dim); flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  button {
+    background: var(--gold); color: #1a1300; border: 0; border-radius: 5px;
+    padding: 5px 12px; font: 600 12px/1 inherit; cursor: pointer;
+  }
+  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  button:disabled { opacity: .45; cursor: default; }
+  .status { font-size: 11px; color: var(--dim); }
+  .status.ok { color: var(--ok); } .status.err { color: var(--err); }
+  .CodeMirror { flex: 1; height: auto; font-size: 12.5px; }
+
+  /* === methods config form === */
+  .method-form { flex: 1; overflow: auto; padding: 18px 20px; display: none; flex-direction: column; gap: 14px; background: #1e2129; }
+  .method-form.show { display: flex; }
+  .method-form .row { display: flex; flex-direction: column; gap: 5px; }
+  .method-form label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--dim); }
+  .method-form input, .method-form select {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    border-radius: 5px; padding: 8px 10px; font: 13px ui-monospace, monospace;
+  }
+  .method-form input:focus, .method-form select:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+  .method-form .hint2 { font-size: 11px; color: var(--dim); margin: -2px 0 6px; text-transform: none; letter-spacing: 0; }
+
+  /* === right: tabs + iframe === */
+  .view-tabs { display: flex; align-items: center; gap: 4px; padding: 6px 10px; background: var(--panel); border-bottom: 1px solid var(--line); flex: 0 0 auto; }
+  .view-tabs button.tab { background: transparent; color: var(--dim); border: 1px solid transparent; border-radius: 5px; }
+  .view-tabs button.tab.active { background: var(--panel-2); color: var(--text); border-color: var(--line); }
+  .view-tabs .spacer { flex: 1; }
+  .view-tabs .vp { display: flex; gap: 2px; }
+  .view-tabs .meta { font-size: 11px; color: var(--dim); }
+  .frame-host { flex: 1; display: grid; place-items: center; overflow: auto; padding: 14px; background: #0d0f13; }
+  iframe {
+    background: #fff; border: 0; box-shadow: 0 8px 30px rgba(0,0,0,.5);
+    width: 100%; height: 100%; transition: width .15s ease;
+  }
+  iframe.vp-tablet { width: 768px; } iframe.vp-mobile { width: 390px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="brand">SLATE <b>STUDIO</b> · LOCAL SANDBOX</span>
+    <label>portal</label>
+    <select id="portal"></select>
+    <label>method</label>
+    <select id="method"></select>
+    <span class="spacer"></span>
+    <span class="hint">local files only · external navigation and forms blocked in preview</span>
+  </div>
+
+  <div class="split">
+    <!-- LEFT: inputs -->
+    <div class="left">
+      <div class="tree" id="tree"></div>
+      <div class="editor-wrap">
+        <div class="editor-bar">
+          <span class="fname" id="fname">— pick a file —</span>
+          <span class="status" id="status"></span>
+          <button id="save" disabled>Save ⌘S</button>
+        </div>
+        <textarea id="code"></textarea>
+        <!-- Methods edit as a config form (Slate's method-editor fields), not raw JSON. -->
+        <div class="method-form" id="methodForm">
+          <p class="hint2">Slate method configuration — these are the fields you set in Slate's method editor.</p>
+          <div class="row"><label>Status</label><input data-f="status" placeholder="Active" /></div>
+          <div class="row"><label>Name</label><input data-f="name" /></div>
+          <div class="row"><label>Type</label><select data-f="type"><option>GET</option><option>POST</option></select></div>
+          <div class="row"><label>Output Type</label><select data-f="output_type">
+            <option value="no_branding">No Branding</option>
+            <option value="ajax_popup">AJAX Popup</option>
+            <option value="default_branding">Default Branding</option>
+          </select></div>
+          <div class="row"><label>Page Title</label><input data-f="page_title" /></div>
+          <div class="row"><label>Action</label><input data-f="action" /></div>
+          <div class="row"><label>View</label><input data-f="view" /></div>
+          <div class="row"><label>Queries</label><input data-f="queries" placeholder="identity, sports_menu" /><span class="hint2">comma-separated; these pull from Slate</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: rendered site -->
+    <div class="right">
+      <div class="view-tabs">
+        <button class="tab active" data-view="render">Live</button>
+        <button class="tab" data-view="blob">Shipped blob</button>
+        <span class="spacer"></span>
+        <span class="meta" id="meta"></span>
+        <div class="vp">
+          <button class="ghost" data-vp="desktop">▭</button>
+          <button class="ghost" data-vp="tablet">▯</button>
+          <button class="ghost" data-vp="mobile">▮</button>
+        </div>
+      </div>
+      <div class="frame-host"><iframe id="frame" title="rendered site"></iframe></div>
+    </div>
+  </div>
+
+<script>
+// === SLATE STUDIO — frontend logic ===
+const $ = (id) => document.getElementById(id);
+let cm, current = null, view = 'render', method = 'primary', portal = 'giving-portal';
+// Every engine call carries the active portal so the server scopes to that instance.
+const pq = (extra) => '?portal=' + encodeURIComponent(portal) + (extra ? '&' + extra : '');
+
+// --- CodeMirror init ---
+cm = CodeMirror.fromTextArea($('code'), {
+  theme: 'material-darker', lineNumbers: true, lineWrapping: true,
+  mode: 'htmlmixed', tabSize: 2, indentUnit: 2,
+  extraKeys: { 'Cmd-S': () => save(), 'Ctrl-S': () => save() }
+});
+cm.on('change', () => { if (current) { $('save').disabled = false; setStatus('unsaved', ''); } });
+
+function modeFor(p) {
+  if (p.endsWith('.json')) return { name: 'javascript', json: true };
+  if (p.endsWith('.css')) return 'css';
+  return 'htmlmixed'; // .liquid + .html
+}
+function setStatus(msg, cls) { const s = $('status'); s.textContent = msg; s.className = 'status ' + (cls || ''); }
+
+// --- methods config form (Slate method-editor fields) ---
+let methodMode = false;
+function showMethodForm(on) {
+  methodMode = on;
+  $('methodForm').classList.toggle('show', on);
+  cm.getWrapperElement().style.display = on ? 'none' : '';
+}
+function fillMethodForm(json) {
+  document.querySelectorAll('#methodForm [data-f]').forEach((el) => {
+    const k = el.dataset.f;
+    let v = json[k];
+    if (k === 'queries' && Array.isArray(v)) v = v.join(', ');
+    el.value = v != null ? v : '';
+  });
+}
+function methodFormToJson() {
+  const out = {};
+  document.querySelectorAll('#methodForm [data-f]').forEach((el) => {
+    const k = el.dataset.f;
+    out[k] = k === 'queries'
+      ? el.value.split(',').map((s) => s.trim()).filter(Boolean)
+      : el.value;
+  });
+  return out;
+}
+document.querySelectorAll('#methodForm [data-f]').forEach((el) =>
+  el.addEventListener('input', () => { if (methodMode) { $('save').disabled = false; setStatus('unsaved', ''); } }));
+
+// --- load portals, then the selected portal's methods + tree ---
+// key -> that portal's default method (from portal.json). Reset the render target
+// whenever the active portal changes so methods never bleed across instances.
+let portalDefaults = {};
+
+async function init() {
+  const info = await (await fetch('/api/portals')).json();
+  const portals = info.portals || [];
+  portalDefaults = Object.fromEntries(portals.map((p) => [p.key, p.defaultMethod]));
+  // Open on the included reference portal; fall back to the first instance.
+  portal = portals.some((p) => p.key === 'giving-portal') ? 'giving-portal'
+         : (portals[0] && portals[0].key) || 'giving-portal';
+  $('portal').innerHTML = portals.map((p) =>
+    `<option value="${p.key}" ${p.key===portal?'selected':''}>${p.name}</option>`).join('');
+  // Switching portal re-scopes EVERYTHING to that instance (no cross-portal bleed).
+  $('portal').onchange = async (e) => { portal = e.target.value; await loadPortal(); };
+  await loadPortal();
+}
+
+async function loadPortal() {
+  const methods = await (await fetch('/api/methods' + pq())).json();
+  // Reset to this portal's default method, matched case-insensitively. Never carry
+  // the prior portal's method across instances.
+  const want = portalDefaults[portal];
+  method = methods.find((m) => m.toLowerCase() === String(want || '').toLowerCase())
+        || (methods.includes('primary') ? 'primary' : (methods[0] || 'primary'));
+  $('method').innerHTML = methods.map((m) => `<option ${m===method?'selected':''}>${m}</option>`).join('');
+  $('method').onchange = async (e) => { method = e.target.value; await loadTree(); reloadFrame(); };
+  await loadTree();
+  reloadFrame();
+}
+
+async function loadTree() {
+  // The active portal's own files only — the instance folder IS the boundary, so no
+  // cross-portal bleed. The method dropdown picks the render target within this portal.
+  const tree = await (await fetch('/api/tree' + pq())).json();
+  const head = `<div class="portal-head" title="this portal instance">▣ ${portal} — methods &amp; views (preview: ${method})</div>`;
+  $('tree').innerHTML = head + tree.map((g) => {
+    if (!g.files.length) return '';
+    const rows = g.files.map((f) =>
+      `<div class="file" data-path="${f.path}">${f.name}</div>`).join('');
+    return `<div class="group">${g.label}</div>${rows}`;
+  }).join('');
+  $('tree').querySelectorAll('.file').forEach((el) =>
+    el.onclick = () => openFile(el.dataset.path, el));
+}
+
+async function openFile(p, el) {
+  const txt = await (await fetch('/api/file' + pq('path=' + encodeURIComponent(p)))).text();
+  current = p;
+  $('fname').textContent = p;
+  $('tree').querySelectorAll('.file').forEach((f) => f.classList.toggle('active', f === el));
+  // Methods render as a form; everything else in the editor.
+  if (p.startsWith('methods/')) {
+    try { fillMethodForm(JSON.parse(txt)); showMethodForm(true); }
+    catch (e) { showMethodForm(false); cm.setOption('mode', modeFor(p)); cm.setValue(txt); }
+  } else {
+    showMethodForm(false);
+    cm.setOption('mode', modeFor(p));
+    cm.setValue(txt);
+  }
+  $('save').disabled = true;
+  setStatus('loaded', '');
+}
+
+async function save() {
+  if (!current) return;
+  setStatus('saving…', '');
+  const content = methodMode ? JSON.stringify(methodFormToJson(), null, 2) : cm.getValue();
+  const r = await fetch('/api/file' + pq(), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ path: current, content })
+  });
+  if (r.ok) { $('save').disabled = true; setStatus('saved · rendering', 'ok'); reloadFrame(); }
+  else { setStatus('save failed: ' + (await r.text()), 'err'); }
+}
+$('save').onclick = save;
+
+// --- right pane ---
+function reloadFrame() {
+  const src = (view === 'blob' ? '/blob' : '/render') + pq('method=' + encodeURIComponent(method) + '&t=' + Date.now());
+  $('frame').src = src;
+  $('meta').textContent = view === 'blob' ? 'inlined paste-ready artifact' : 'live (external css/js)';
+}
+document.querySelectorAll('.view-tabs .tab').forEach((b) =>
+  b.onclick = () => {
+    view = b.dataset.view;
+    document.querySelectorAll('.view-tabs .tab').forEach((x) => x.classList.toggle('active', x === b));
+    reloadFrame();
+  });
+document.querySelectorAll('.vp button').forEach((b) =>
+  b.onclick = () => {
+    const f = $('frame');
+    f.classList.remove('vp-tablet', 'vp-mobile');
+    if (b.dataset.vp !== 'desktop') f.classList.add('vp-' + b.dataset.vp);
+  });
+
+init();
+</script>
+</body>
+</html>

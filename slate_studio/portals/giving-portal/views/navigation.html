@@ -1,0 +1,149 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <!-- Studio-local: applies the portal Custom CSS (Slate applies it via the Custom CSS field). -->
+    <link rel="stylesheet" href="/styles/custom_css.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet" />
+    <title>Giving Portal Navigation</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <!-- NOTE: in Slate the 'navigation' view is TWO html blocks: a footer payroll-notice
+         injector + this shell. Merged here into one well-formed doc for local render +
+         the Default Branding wrap (which expects a single head/body). -->
+    <style type="text/css">.custom-payroll-notice {
+    background-color: #f0f0f0;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    text-align: center;
+    font-style: italic;
+}
+.custom-payroll-notice a {
+    font-weight: bold;
+    text-decoration: underline;
+    color: #004085;
+}
+.custom-payroll-notice a:hover {
+    color: #002752;
+}
+    </style>
+    <style type="text/css">.breadcrumb {
+        display: block;
+        max-width: 800px; /* Clamps the width to 800px */
+        margin: 10px auto; /* Centers the box */
+        text-align: left; /* Left-justifies content within the box */
+        box-sizing: border-box; /* Prevents padding/margin issues */
+      }
+      .breadcrumb p {
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+        color: #333;
+        line-height: 1.5;
+        margin: 0;
+      }
+      .breadcrumb p a {
+        color: #0056b3; /* Matches link color in screenshot */
+        text-decoration: none;
+      }
+      .breadcrumb p a:hover {
+        text-decoration: underline;
+      }
+      .breadcrumb p .current {
+        font-weight: bold;
+        color: #000; /* Matches current item color in screenshot */
+      }
+      /* Visually-hidden: invisible on screen, available to screen readers */
+      .visually-hidden {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Block 1 (injection.html): insert a payroll-deduction notice above the framework footer -->
+    <script>document.addEventListener('DOMContentLoaded', function() {
+    const footer = document.querySelector('footer.c_top-level.cr');
+    if (footer) {
+        const textContainer = document.createElement('div');
+        textContainer.className = 'c_row c_text-center cr custom-payroll-notice';
+        textContainer.setAttribute('role', 'complementary');
+        textContainer.setAttribute('aria-label', 'Payroll deduction notice');
+
+        const text = document.createElement('p');
+        text.className = 'cr';
+        text.innerHTML = '<i>If you are Kent State faculty/staff and looking to make a payroll deduction, you can do so by <a href="https://connect.kent.edu/register/payroll-deduction" target="_blank" class="cr">filling out this form.</a>.</i>';
+
+        textContainer.appendChild(text);
+        footer.parentNode.insertBefore(textContainer, footer);
+    }
+});</script>
+
+    <!-- Block 2 (navigation): header + tab buttons + content_body that FW.Lazy.Fetch fills -->
+    <div class="giving-header-group" role="banner">
+      <h1 class="visually-hidden">
+        Give to Kent State
+      </h1>
+      <!-- Breadcrumb Navigation -->
+
+      <div class="breadcrumb" role="navigation">
+        <p>
+          <a href="https://www.kent.edu/">Kent State</a><span style="color: #6E6E6E; margin: 0 5px;"> / </span><a href="https://www.kent.edu/alumni-and-giving/">Alumni and Giving</a><span style="color: #9e9e9e; margin: 0 5px;"><span style="color: #6E6E6E; margin: 0 5px;">&nbsp;/ </span><span aria-current="page" class="current">Cause an Effect</span></span>
+        </p>
+      </div>
+      <!-- Centered Logo -->
+
+      <div class="giving-header-logo">
+        <img alt="Cause an Effect – Give through Kent State" src="https://connect.kent.edu/www/images/causeaneffect-logo.png" />
+      </div>
+      <!-- Yellow line inside this relative wrapper -->
+
+      <div class="giving-line">
+      </div>
+      <!-- Navigation buttons -->
+
+      <div align="center" aria-label="Giving categories" class="giving-nav-wrapper" role="navigation">
+        <span aria-pressed="false" class="giving-navbutton" data-tab="causes" role="button" tabindex="0"><span style="padding: 0 12px;">Support Causes</span></span><span aria-pressed="false" class="giving-navbutton" data-tab="colleges" role="button" tabindex="0"><span style="padding: 0 12px;">Support Colleges or Programs</span></span><span aria-pressed="false" class="giving-navbutton" data-tab="search" role="button" tabindex="0"><span style="padding: 0 12px;">Search All Funds</span></span>
+      </div>
+    </div>
+
+    <div id="content_body">
+    </div>
+    <script type="text/javascript">window.onload = function () {
+        function loadTab(tab, isBack) {
+          if (!isBack) {
+            history.pushState(tab, null, "?tab=" + tab);
+          }
+          $(".giving-navbutton").removeClass("active").attr("aria-pressed", "false");
+          $('.giving-navbutton[data-tab="' + tab + '"]').addClass("active").attr("aria-pressed", "true");
+          FW.Lazy.Fetch("?cmd=" + tab, $("#content_body"));
+        }
+        window.addEventListener("popstate", function (e) {
+          if (e.state) loadTab(e.state, true);
+          else history.back();
+        });
+        $(".giving-navbutton").on("click", function () {
+          const tab = $(this).data("tab");
+          loadTab(tab);
+          return false;
+        });
+        $(".giving-navbutton").on("keypress", function (e) {
+          if (e.which === 13 || e.which === 32) {
+            e.preventDefault();
+            const tab = $(this).data("tab");
+            loadTab(tab);
+            return false;
+          }
+        });
+        const qs = FW.decodeFormValues(location.search.substring(1));
+        const initialTab = qs["tab"] || "causes";
+        $(".giving-navbutton").removeClass("active").attr("aria-pressed", "false");
+        $('.giving-navbutton[data-tab="causes"]').addClass("active").attr("aria-pressed", "true");
+        loadTab(initialTab);
+      };</script>
+  </body>
+</html>

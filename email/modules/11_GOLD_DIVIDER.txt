@@ -1,0 +1,15 @@
+<!--
+MODULE: GOLD DIVIDER
+PURPOSE: Gold dividing line between content sections
+USAGE: Use between body sections to visually separate content
+NOTES:
+  - Uses image: dividerbar_EFAB00.png (gold #EFAB00)
+  - Renders at natural image size, centered — do NOT add width="600" or it stretches full-width
+  - OGE variant: dividerbar_4994CB.png (mid-blue)
+-->
+
+<!-- GOLD DIVIDER -->
+<p align="center">
+  <img src="https://connect.kent.edu/www/images/dividerbar_EFAB00.png" alt="" style="display:block; margin:0 auto;" />
+</p>
+<!-- END GOLD DIVIDER -->

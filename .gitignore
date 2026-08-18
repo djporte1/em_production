@@ -1,0 +1,33 @@
+# Local work and source materials
+email/work/*
+!email/work/README.md
+wireframes/
+references/
+exports/
+screenshots/
+
+# Credentials and environment
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.mobileprovision
+.credentials
+
+# Dependencies and generated output
+node_modules/
+slate_studio/dist/
+dist/
+coverage/
+
+# OS/editor files
+.DS_Store
+__MACOSX/
+*.swp
+*.tmp
+
+# Archives can hide files from review
+*.zip
+*.tar
+*.tar.gz

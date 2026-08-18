@@ -1,0 +1,251 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <title></title>
+  </head>
+  <body>
+    <style type="text/css">.cause-section {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .cause-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .cause-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 130px;
+        text-align: center;
+        font-family: 'Inter', sans-serif;
+      }
+
+      .cause-icon {
+        width: 130px;
+        height: 130px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        transition: background-image 0.3s ease;
+        cursor: pointer;
+      }
+
+      .cause-label {
+        font-weight: 800;
+        font-size: 14px;
+        text-transform: uppercase;
+        color: #072f5d; /* Primary navy from KSU palette */
+      }
+
+      /* One rule per cause */
+      .cause-animals {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Animals.png');
+      }
+      .cause-animals:hover {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Animals_click.png');
+      }
+
+      .cause-arts {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Arts.png');
+      }
+      .cause-arts:hover {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Arts_click.png');
+      }
+
+      .cause-basic {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Basic.png');
+      }
+      .cause-basic:hover {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Basic_click.png');
+      }
+
+      .cause-community {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Community.png');
+      }
+      .cause-community:hover {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Community_click.png');
+      }
+
+      .cause-education {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Education.png');
+      }
+      .cause-education:hover {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Education_click.png');
+      }
+
+      .cause-global {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Global.png');
+      }
+      .cause-global:hover {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Global_click.png');
+      }
+
+      .cause-health {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Health.png');
+      }
+      .cause-health:hover {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Health_click.png');
+      }
+
+      .cause-innovation {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Innovation.png');
+      }
+      .cause-innovation:hover {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Innovation_click.png');
+      }
+
+      .cause-workforce {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Workforce.png');
+      }
+      .cause-workforce:hover {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_Workforce_click.png');
+      }
+
+      .cause-athletics {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_zAthletics.png');
+      }
+      .cause-athletics:hover {
+        background-image: url('https://connect.kent.edu/www/images/CAUSE_zAthletics_click.png');
+      }
+
+      /* Mobile responsive styles */
+      @media screen and (max-width: 768px) {
+        .cause-grid {
+          flex-direction: column;
+          gap: 25px;
+          padding: 0 20px;
+        }
+
+        .cause-tile {
+          width: 100%;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 15px;
+          padding: 25px 20px;
+          background-color: #f8f8f8;
+          border-radius: 12px;
+          transition: background-color 0.3s ease, border-color 0.3s ease;
+          border: 1px solid #e0e0e0;
+        }
+
+        .cause-tile:hover {
+          background-color: #f0f0f0;
+          border-color: #d0d0d0;
+        }
+
+        /* On mobile, disable individual icon hover and use tile hover instead */
+        .cause-animals:hover,
+        .cause-arts:hover,
+        .cause-basic:hover,
+        .cause-community:hover,
+        .cause-education:hover,
+        .cause-global:hover,
+        .cause-health:hover,
+        .cause-innovation:hover,
+        .cause-workforce:hover,
+        .cause-athletics:hover {
+          background-image: none;
+        }
+
+        /* Apply icon change on tile hover for mobile */
+        .cause-tile:hover .cause-animals {
+          background-image: url('https://connect.kent.edu/www/images/CAUSE_Animals_click.png') !important;
+        }
+
+        .cause-tile:hover .cause-arts {
+          background-image: url('https://connect.kent.edu/www/images/CAUSE_Arts_click.png') !important;
+        }
+
+        .cause-tile:hover .cause-basic {
+          background-image: url('https://connect.kent.edu/www/images/CAUSE_Basic_click.png') !important;
+        }
+
+        .cause-tile:hover .cause-community {
+          background-image: url('https://connect.kent.edu/www/images/CAUSE_Community_click.png') !important;
+        }
+
+        .cause-tile:hover .cause-education {
+          background-image: url('https://connect.kent.edu/www/images/CAUSE_Education_click.png') !important;
+        }
+
+        .cause-tile:hover .cause-global {
+          background-image: url('https://connect.kent.edu/www/images/CAUSE_Global_click.png') !important;
+        }
+
+        .cause-tile:hover .cause-health {
+          background-image: url('https://connect.kent.edu/www/images/CAUSE_Health_click.png') !important;
+        }
+
+        .cause-tile:hover .cause-innovation {
+          background-image: url('https://connect.kent.edu/www/images/CAUSE_Innovation_click.png') !important;
+        }
+
+        .cause-tile:hover .cause-workforce {
+          background-image: url('https://connect.kent.edu/www/images/CAUSE_Workforce_click.png') !important;
+        }
+
+        .cause-tile:hover .cause-athletics {
+          background-image: url('https://connect.kent.edu/www/images/CAUSE_zAthletics_click.png') !important;
+        }
+
+        .cause-icon {
+          width: 120px;
+          height: 120px;
+          flex-shrink: 0;
+        }
+
+        .cause-label {
+          text-align: center;
+          font-size: 18px;
+          font-weight: 700;
+          line-height: 1.2;
+        }
+      }
+
+      @media screen and (max-width: 480px) {
+        .cause-icon {
+          width: 100px;
+          height: 100px;
+        }
+
+        .cause-label {
+          font-size: 16px;
+        }
+
+        .cause-tile {
+          padding: 20px 15px;
+        }
+
+        .cause-grid {
+          gap: 20px;
+        }
+      }
+    </style>
+    <div class="h2-portal-wrapper">
+      <h2 class="section-header">
+        Causes
+      </h2>
+    </div>
+
+    <div class="cause-grid">
+      <a class="cause-tile" href="https://connect.kent.edu/portal/give-to?tab=CAUSE_ANIMALS" style="text-decoration: none; color: inherit;"><div class="cause-icon cause-animals" role="presentation"></div><div class="cause-label">Animals &amp; Environment</div></a>
+      <a class="cause-tile" href="https://connect.kent.edu/portal/give-to?tab=CAUSE_ARTS" style="text-decoration: none; color: inherit;"><div class="cause-icon cause-arts" role="presentation"></div><div class="cause-label">Arts &amp; Culture</div></a>
+      <a class="cause-tile" href="https://connect.kent.edu/portal/give-to?tab=CAUSE_BASIC" style="text-decoration: none; color: inherit;"><div class="cause-icon cause-basic" role="presentation"></div><div class="cause-label">Basic Needs</div></a>
+      <a class="cause-tile" href="https://connect.kent.edu/portal/give-to?tab=CAUSE_COMMUNITY" style="text-decoration: none; color: inherit;"><div class="cause-icon cause-community" role="presentation"></div><div class="cause-label">Community</div></a>
+      <a class="cause-tile" href="https://connect.kent.edu/portal/give-to?tab=CAUSE_EDUCATION" style="text-decoration: none; color: inherit;"><div class="cause-icon cause-education" role="presentation"></div><div class="cause-label">Education</div></a>
+      <a class="cause-tile" href="https://connect.kent.edu/portal/give-to?tab=CAUSE_GLOBAL" style="text-decoration: none; color: inherit;"><div class="cause-icon cause-global" role="presentation"></div><div class="cause-label">Global Experience</div></a>
+      <a class="cause-tile" href="https://connect.kent.edu/portal/give-to?tab=CAUSE_HEALTH" style="text-decoration: none; color: inherit;"><div class="cause-icon cause-health" role="presentation"></div><div class="cause-label">Health &amp; Wellness</div></a>
+      <a class="cause-tile" href="https://connect.kent.edu/portal/give-to?tab=CAUSE_INNOVATION" style="text-decoration: none; color: inherit;"><div class="cause-icon cause-innovation" role="presentation"></div><div class="cause-label">Innovation</div></a>
+      <a class="cause-tile" href="https://connect.kent.edu/portal/give-to?tab=CAUSE_WORKFORCE" style="text-decoration: none; color: inherit;"><div class="cause-icon cause-workforce" role="presentation"></div><div class="cause-label">Workforce</div></a>
+      <a class="cause-tile" href="https://connect.kent.edu/portal/athletics-giving?tab=sports" rel="noopener noreferrer" style="text-decoration: none; color: inherit;" target="_blank"><div class="cause-icon cause-athletics" role="presentation"></div><div class="cause-label">Athletics</div></a>
+    </div>
+  </body>
+</html>
