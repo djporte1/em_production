@@ -1,0 +1,11 @@
+{
+  "status": "Active",
+  "name": "search",
+  "type": "GET",
+  "output_type": "ajax_popup",
+  "page_title": "",
+  "action": "search",
+  "view": "search",
+  "queries": [],
+  "_comment": "AJAX fragment fetched into #content_body. Local-only inert mock: no Slate form action, payment widget, production identifier, or real fund data. Do not paste this mock into production."
+}

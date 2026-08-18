@@ -1,0 +1,13 @@
+{
+  "key": "giving-portal",
+  "name": "Cause an Effect — Give Through Kent State",
+  "default_method": "primary",
+  "default_view": "navigation",
+  "scope": "Anonymous/Guest",
+  "security_type": "Anonymous/Guest",
+  "output_type": "default_branding",
+  "folder": "Giving - Main Giving Portal",
+  "url": "https://connect.kent.edu/portal/giving-portal",
+  "custom_css": "styles/custom_css.css",
+  "_comment": "KSU main giving portal. Shell ('primary' method -> navigation view, Default Branding) with three AJAX fragments fetched via FW.Lazy.Fetch(?cmd=...): causes, colleges, search (all AJAX Popup/No Branding). No queries. Its own instance; never mixed into another portal."
+}

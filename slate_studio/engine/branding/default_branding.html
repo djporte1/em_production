@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  Slate "Default Branding" framework wrapper (KSU Alumni and Friends).
+  Local emulation of connect.kent.edu build.xslt: the chrome Slate injects around
+  any portal whose output_type is "Default Branding". At render time the Studio
+  splices the rendered view into two markers below. The FW_HEAD marker (in head)
+  receives the view's head children; the FW_CONTENT marker (inside div#content)
+  receives the view's body children. Framework CSS loads first so the view's own
+  styles and the portal Custom CSS win on conflict — the live cascade. Analytics /
+  Meta Pixel / tracking-pixel tags from the live build.xslt are omitted here:
+  visual preview only, never the shipped artifact.
+  NOTE: the literal marker tokens appear exactly once each, at their injection
+  points — never repeat them in this comment (HTML comments do not nest).
+-->
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@900&amp;display=swap" rel="stylesheet" />
+    <link href="/shared/build-fonts.css" rel="stylesheet" />
+    <link href="/shared/build.css" rel="stylesheet" />
+    <style>html > body { line-height: normal; } ul.cr, li.cr { margin: 0; padding: 0; } #content { clear: both; padding: 15px; } #global { float: right; } #global ul, #global li { list-style: none; margin: 0; padding: 0; }</style>
+    <meta name="viewport" content="initial-scale=1" class="cr" />
+    <!--FW_HEAD-->
+  </head>
+  <body>
+    <div id="page">
+      <div class="c_app-23 c_page-testing_item c_cons-logged-out" style="">
+        <table id="c_templateHeader" role="banner" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-bottom: 1px solid white; border-collapse: collapse !important;" border="0" cellspacing="0" cellpadding="0" width="100%" class="cr">
+          <tbody class="cr">
+            <tr style="border: none; border-collapse: collapse;" class="cr">
+              <td class="c_headerContent cr" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #0a0a0a; font-weight: normal; padding: 15px; margin: 0; text-align: center; font-family: Helvetica, Arial, sans-serif; background-color: #003976; border-bottom: 5px solid #eeac1f;" valign="top">
+                <img style="border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none;" src="https://connect.kent.edu/www/images/25ALR059_KSULogo_Slate_Header.png" alt="Kent State University" width="200px" class="cr" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div id="c_content" class="c_top-level cr">
+          <div class="c_container cr">
+            <div class="c_row cr">
+              <div class="c_col-sm-12 cr">
+                <div id="global"></div>
+                <div id="content">
+                  <!--FW_CONTENT-->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="c_top-level cr">
+          <div class="c_row c_text-center c_social-media-row cr">
+            <div class="c_col-xs-12 cr">
+              <ul class="c_social-icons cr" aria-label="Connect with Kent State on social media">
+                <li class="cr">
+                  <a href="https://www.facebook.com/ksualumni/" target="_blank" title="Facebook" class="cr">
+                    <img src="https://connect.kent.edu/www/images/NewBrand_SocialIcons_FB_SlatePortal_40x40.png" border="0" width="38" height="38" alt="Facebook" class="cr" />
+                  </a>
+                </li>
+                <li class="cr">
+                  <a href="https://www.youtube.com/channel/UCuGQp2HtCRioD95sC20IQ9g" target="_blank" title="YouTube" class="cr">
+                    <img src="https://connect.kent.edu/www/images/NewBrand_SocialIcons_YT_SlatePortal_40x40.png" border="0" width="39" height="38" alt="YouTube" class="cr" />
+                  </a>
+                </li>
+                <li class="cr">
+                  <a href="https://www.linkedin.com/company/kent-state-university-alumni/" target="_blank" title="LinkedIn" class="cr">
+                    <img src="https://connect.kent.edu/www/images/NewBrand_SocialIcons_LI_SlatePortal_40x40.png" border="0" width="39" height="38" alt="LinkedIn" class="cr" />
+                  </a>
+                </li>
+                <li class="cr">
+                  <a href="https://www.instagram.com/ksualumni/" target="_blank" title="Instagram" class="cr">
+                    <img src="https://connect.kent.edu/www/images/NewBrand_SocialIcons_IG_SlatePortal_40x40.png" border="0" width="39" height="38" alt="Instagram" class="cr" />
+                  </a>
+                </li>
+                <li class="cr">
+                  <a href="https://twitter.com/KSUAlumni" target="_blank" title="Twitter" class="cr">
+                    <img src="https://connect.kent.edu/www/images/NewBrand_SocialIcons_X_SlatePortal_40x40.png" border="0" width="38" height="38" alt="Twitter" class="cr" />
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <a href="http://www.kent.edu/advancement/give-online-now" class="cr">
+              <img alt="Kent State University Home" title="Kent State University" src="https://connect.kent.edu/www/images/25ALR059_KSULogo_Slate_Footer.png" class="cr" />
+            </a>
+            <p class="cr">Kent State University. All Rights Reserved.</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

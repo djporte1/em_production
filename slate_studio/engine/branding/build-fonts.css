@@ -1,0 +1,78 @@
+/* Slate "Default Branding" framework fonts. Mirror of connect.kent.edu
+   /shared/build-fonts.css with relative font URLs rewritten to absolute
+   connect.kent.edu so they load in the local Studio preview. Reference only. */
+
+@font-face {
+    font-family: "Glyphicons Halflings";
+    src: url(https://connect.kent.edu/bootstrap/3.2.0/fonts/glyphicons-halflings-regular.eot#iefix) format("embedded-opentype"), url(https://connect.kent.edu/bootstrap/3.2.0/fonts/glyphicons-halflings-regular.woff) format("woff"), url(https://connect.kent.edu/bootstrap/3.2.0/fonts/glyphicons-halflings-regular.ttf) format("truetype"), url(https://connect.kent.edu/bootstrap/3.2.0/fonts/glyphicons-halflings-regular.svg#glyphicons_halflingsregular) format("svg");
+}
+@font-face {
+    font-family: Kameron;
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://connect.kent.edu/s/kameron/v15/vm82dR7vXErQxuzngLk6Lg.woff2) format("woff2");
+    unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: Kameron;
+    font-style: normal;
+    font-weight: 700;
+    src: url(https://connect.kent.edu/s/kameron/v15/vm8zdR7vXErQxuzniAIfO-rpfQ.woff2) format("woff2");
+    unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Font Awesome 5 Brands";
+    font-style: normal;
+    font-weight: normal;
+    font-display: auto;
+    src: url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-brands-400.eot#iefix) format("embedded-opentype"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-brands-400.woff2) format("woff2"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-brands-400.woff) format("woff"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-brands-400.ttf) format("truetype"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-brands-400.svg#fontawesome) format("svg");
+}
+@font-face {
+    font-family: "Font Awesome 5 Free";
+    font-style: normal;
+    font-weight: 400;
+    font-display: auto;
+    src: url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-regular-400.eot#iefix) format("embedded-opentype"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-regular-400.woff2) format("woff2"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-regular-400.woff) format("woff"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-regular-400.ttf) format("truetype"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-regular-400.svg#fontawesome) format("svg");
+}
+@font-face {
+    font-family: "Font Awesome 5 Free";
+    font-style: normal;
+    font-weight: 900;
+    font-display: auto;
+    src: url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-solid-900.eot#iefix) format("embedded-opentype"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-solid-900.woff2) format("woff2"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-solid-900.woff) format("woff"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-solid-900.ttf) format("truetype"), url(https://connect.kent.edu/releases/v5.8.2/webfonts/fa-solid-900.svg#fontawesome) format("svg");
+}
+@font-face {
+    font-family: "Font Awesome 5 Brands";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-brands-400.eot#iefix) format("embedded-opentype"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-brands-400.woff2) format("woff2"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-brands-400.woff) format("woff"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-brands-400.ttf) format("truetype"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-brands-400.svg#fontawesome) format("svg");
+}
+@font-face {
+    font-family: "Font Awesome 5 Free";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-regular-400.eot#iefix) format("embedded-opentype"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-regular-400.woff2) format("woff2"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-regular-400.woff) format("woff"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-regular-400.ttf) format("truetype"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-regular-400.svg#fontawesome) format("svg");
+}
+@font-face {
+    font-family: "Font Awesome 5 Pro";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-regular-400.eot#iefix) format("embedded-opentype"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-regular-400.woff2) format("woff2"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-regular-400.woff) format("woff"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-regular-400.ttf) format("truetype"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-regular-400.svg#fontawesome) format("svg");
+}
+@font-face {
+    font-family: "Font Awesome 5 Free";
+    font-style: normal;
+    font-weight: 900;
+    font-display: block;
+    src: url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-solid-900.eot#iefix) format("embedded-opentype"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-solid-900.woff2) format("woff2"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-solid-900.woff) format("woff"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-solid-900.ttf) format("truetype"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-solid-900.svg#fontawesome) format("svg");
+}
+@font-face {
+    font-family: "Font Awesome 5 Pro";
+    font-style: normal;
+    font-weight: 900;
+    font-display: block;
+    src: url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-solid-900.eot#iefix) format("embedded-opentype"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-solid-900.woff2) format("woff2"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-solid-900.woff) format("woff"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-solid-900.ttf) format("truetype"), url(https://connect.kent.edu/releases/v5.15.4/webfonts/free-fa-solid-900.svg#fontawesome) format("svg");
+}

@@ -1,0 +1,11 @@
+{
+  "status": "Active",
+  "name": "colleges",
+  "type": "GET",
+  "output_type": "ajax_popup",
+  "page_title": "",
+  "action": "colleges",
+  "view": "colleges",
+  "queries": [],
+  "_comment": "AJAX fragment (AJAX Popup/No Branding) fetched into #content_body via FW.Lazy.Fetch('?cmd=colleges'). College/program image grid linking to give-to?tab=COLLEGE-*."
+}
